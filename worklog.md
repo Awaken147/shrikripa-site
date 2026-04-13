@@ -40,3 +40,28 @@ Stage Summary:
 - Mobile-responsive with floating CTAs
 - All AI-generated medical images integrated
 - Lint passes with no errors
+
+---
+Task ID: 3
+Agent: Main Agent
+Task: Fix all project errors for cross-platform compatibility and Vercel deployment
+
+Work Log:
+- Fixed package.json: removed `tee` (Windows-incompatible), replaced `cp -r` (Windows-incompatible), removed `NODE_ENV=` prefix (Windows-incompatible), simplified all scripts
+- Added `postinstall` script to auto-run `prisma generate` on `npm install`
+- Fixed prisma/schema.prisma: added missing Post→User relation (authorId had no @relation, causing build failures)
+- Fixed globals.css: changed `--font-mono: var(--font-geist-mono)` to `var(--font-poppins)` (geist-mono was no longer loaded after switching to Poppins)
+- Fixed next.config.ts: removed `output: "standalone"` (unnecessary for Vercel, was coupled with non-cross-platform `cp -r` build script)
+- Created .env.example for deployment reference
+- Fixed db.ts: removed noisy `log: ['query']` from PrismaClient
+- Ran `prisma generate` and `prisma db push` successfully
+- Verified dev server starts and serves HTTP 200 with full page content
+- Verified `bun run build` succeeds (all pages static-prerendered)
+- Verified `bun run lint` passes with zero errors
+
+Stage Summary:
+- 6 distinct bugs/issues fixed across 5 files
+- Project is now fully cross-platform (Windows + Mac + Linux compatible)
+- Dev/build/start/lint all run cleanly
+- Vercel-deployable (no env vars blocking render, no build errors)
+- Static export ready (pages are prerendered)
