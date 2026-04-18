@@ -135,3 +135,64 @@ html {
   border: 2px solid #25D366;
   animation: pulse-ring 1.5s ease-out infinite;
 }
+
+/* Logo styles */
+.logo {
+  height: 45px;
+  object-fit: contain;
+}
+
+.logo-mobile {
+  height: 45px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+/* Map button styles */
+.map-btn {
+  background: #F59E0B;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.map-btn:hover {
+  background: #d97706;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+/* Call button styles */
+.call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 2px solid white;
+  color: white;
+  background: transparent;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.call-icon {
+  width: 16px;
+  height: 16px;
+  color: white;
+}
+
+.call-btn:hover {
+  background: white;
+  color: #1e3a8a;
+}
+
+.call-btn:hover .call-icon {
+  color: #1e3a8a;
+}

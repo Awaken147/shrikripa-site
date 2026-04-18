@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import {
   Phone,
@@ -237,7 +238,7 @@ export default function DiagnosticCenterPage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-white pb-24 lg:pb-0">
       {/* ═══════════ NAVBAR ═══════════ */}
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -250,9 +251,13 @@ export default function DiagnosticCenterPage() {
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <a href="#hero" className="flex items-center gap-2 shrink-0">
-              <div className="w-10 h-10 rounded-lg bg-[#0A4D8C] flex items-center justify-center">
-                <span className="text-white font-bold text-lg">S</span>
-              </div>
+              <Image
+                src="/logo.png"
+                alt="Sai Kripa Logo"
+                width={48}
+                height={48}
+                className="object-contain"
+              />
               <div className="hidden sm:block">
                 <p className="text-sm font-bold text-[#0A4D8C] leading-tight">
                   Sai Kripa
@@ -282,14 +287,9 @@ export default function DiagnosticCenterPage() {
 
             {/* Desktop CTA */}
             <div className="hidden lg:flex items-center gap-3">
-              <a href="tel:9832119500">
-                <Button
-                  size="sm"
-                  className="bg-[#F7941D] hover:bg-[#e8850f] text-white font-semibold gap-2"
-                >
-                  <Phone className="w-4 h-4" />
-                  Call Now
-                </Button>
+              <a href="tel:9832119500" className="call-btn">
+                <Phone className="call-icon" />
+                Call Now
               </a>
               <a href="#packages">
                 <Button
@@ -316,12 +316,16 @@ export default function DiagnosticCenterPage() {
                 <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                 <div className="bg-[#0A4D8C] p-6">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
-                      <span className="text-white font-bold text-lg">S</span>
-                    </div>
+                    <Image
+                      src="/logo.png"
+                      alt="Sai Kripa Logo"
+                      width={50}
+                      height={50}
+                      className="object-contain"
+                    />
                     <div>
-                      <p className="text-white font-bold text-sm">Sai Kripa</p>
-                      <p className="text-blue-200 text-xs">
+                      <h3 className="text-white font-semibold">Sai Kripa</h3>
+                      <p className="text-sm text-gray-300">
                         Diagnostic Services
                       </p>
                     </div>
@@ -432,16 +436,15 @@ export default function DiagnosticCenterPage() {
                   <ArrowRight className="w-4 h-4" />
                 </Button>
               </a>
-              <a href="tel:9832119500">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-2 border-white/40 text-white hover:bg-white/10 font-bold text-base px-8 py-6 rounded-xl backdrop-blur-sm gap-2 w-full sm:w-auto"
+              <div className="w-full sm:w-auto flex justify-center sm:justify-start">
+                <a
+                  href="tel:9832119500"
+                  className="flex items-center justify-center gap-2 px-6 py-3 border-2 border-white text-white rounded-lg font-semibold transition-all duration-300 hover:bg-white hover:text-blue-900 w-full max-w-[320px] sm:w-auto"
                 >
-                  <Phone className="w-5 h-5" />
+                  <Phone className="w-4 h-4 text-white" />
                   Call Now
-                </Button>
-              </a>
+                </a>
+              </div>
             </motion.div>
 
             {/* Quick stats */}
@@ -1111,18 +1114,18 @@ export default function DiagnosticCenterPage() {
 
             {/* Map */}
             <FadeInSection direction="right">
-              <div className="rounded-2xl overflow-hidden shadow-lg h-full min-h-[400px]">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28578.5840462!2d88.35!3d27.27!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39e6a5f447e4e2b1%3A0x4c0e8e5c5a5b5a5a!2sTemi%20Bazar%2C%20South%20Sikkim!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0, minHeight: "400px" }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Sai Kripa Diagnostics Location"
-                  className="w-full h-full"
-                />
+              <div className="rounded-2xl overflow-hidden shadow-lg h-full min-h-[400px] bg-gradient-to-br from-blue-50 to-blue-100 flex flex-col items-center justify-center">
+                <MapPin className="w-16 h-16 text-[#0A4D8C] mb-4" />
+                <h3 className="text-xl font-bold text-[#0A4D8C] mb-2">Sai Kripa Diagnostic Services</h3>
+                <p className="text-gray-600 mb-6 text-center">Temi Bazar, South Sikkim</p>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Sai+Kripa+Diagnostic+Services+Temi+Bazar+South+Sikkim"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="map-btn"
+                >
+                  Open in Google Maps
+                </a>
               </div>
             </FadeInSection>
           </div>
@@ -1136,9 +1139,13 @@ export default function DiagnosticCenterPage() {
             {/* Brand */}
             <div className="sm:col-span-2 lg:col-span-1">
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-10 h-10 rounded-lg bg-white/15 flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">S</span>
-                </div>
+                <Image
+                  src="/logo.png"
+                  alt="Sai Kripa Logo"
+                  width={48}
+                  height={48}
+                  className="object-contain"
+                />
                 <div>
                   <p className="font-bold text-sm">Sai Kripa</p>
                   <p className="text-blue-300 text-xs">
@@ -1264,7 +1271,7 @@ export default function DiagnosticCenterPage() {
         {/* Bottom bar */}
         <div className="border-t border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p className="text-blue-300 text-sm text-center sm:text-left">
+            <p className="text-blue20 md:bottom--300 text-sm text-center sm:text-left">
               © {new Date().getFullYear()} Sai Kripa Diagnostic Services &
               Clinical Laboratory. All rights reserved.
             </p>
@@ -1276,25 +1283,27 @@ export default function DiagnosticCenterPage() {
       </footer>
 
       {/* ═══════════ FLOATING BUTTONS ═══════════ */}
-      {/* WhatsApp Button */}
-      <a
-        href="https://wa.me/919832119500?text=Hello%20Sai%20Kripa%20Diagnostics%2C%20I%20would%20like%20to%20book%20a%20test."
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] hover:bg-[#1ebe57] text-white rounded-full shadow-lg shadow-green-500/30 flex items-center justify-center transition-all duration-300 hover:scale-110 pulse-ring"
-        aria-label="Chat on WhatsApp"
-      >
-        <MessageCircle className="w-7 h-7" />
-      </a>
+      <div className="fixed bottom-20 md:bottom-6 right-4 flex flex-col gap-3 z-50 lg:hidden">
+        {/* WhatsApp Button */}
+        <a
+          href="https://wa.me/919832119500?text=Hello%20Sai%20Kripa%20Diagnostics%2C%20I%20would%20like%20to%20book%20a%20test."
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-14 h-14 bg-[#25D366] hover:bg-[#1ebe57] text-white rounded-full shadow-lg shadow-green-500/30 flex items-center justify-center transition-all duration-300 hover:scale-110 pulse-ring"
+          aria-label="Chat on WhatsApp"
+        >
+          <MessageCircle className="w-7 h-7" />
+        </a>
 
-      {/* Call Button (mobile) */}
-      <a
-        href="tel:9832119500"
-        className="fixed bottom-6 right-24 z-50 w-14 h-14 bg-[#0A4D8C] hover:bg-[#073A6A] text-white rounded-full shadow-lg shadow-blue-500/30 flex items-center justify-center transition-all duration-300 hover:scale-110"
-        aria-label="Call Now"
-      >
-        <Phone className="w-7 h-7" />
-      </a>
+        {/* Call Button (mobile) */}
+        <a
+          href="tel:9832119500"
+          className="w-14 h-14 bg-[#0A4D8C] hover:bg-[#073A6A] text-white rounded-full shadow-lg shadow-blue-500/30 flex items-center justify-center transition-all duration-300 hover:scale-110"
+          aria-label="Call Now"
+        >
+          <Phone className="w-7 h-7" />
+        </a>
+      </div>
 
       {/* Scroll to Top */}
       <AnimatePresence>
